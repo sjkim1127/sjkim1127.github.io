@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+import { getPublishedPosts } from '../../../utils/posts';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const posts = await getPublishedPosts(lang);
+---
+
+<BaseLayout lang={lang} title={t('blogTitle')} description={t('blogDescription')}>
+  <header class="page-header">
+    <p class="eyebrow">{t('navBlog')}</p>
+    <h1>{t('blogTitle')}</h1>
+    <p class="lead">{t('blogDescription')}</p>
+  </header>
+
+  {
+    posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    ) : (
+      <p>{t('blogEmpty')}</p>
+    )
+  }
+</BaseLayout>
