@@ -1,6 +1,6 @@
 # sjkim1127.dev
 
-Personal website and bilingual (English / Korean) technical blog of Seongju Kim.
+Personal website and bilingual (English / Korean) technical blog of Sung Joo Kim.
 
 Built with [Astro](https://astro.build) and deployed to GitHub Pages via GitHub Actions.
 
