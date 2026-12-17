@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
+import PixelMascot from '../../components/PixelMascot.astro';
 import { languages, localizePath, useTranslations, type Lang } from '../../i18n/ui';
 import { getPublishedPosts } from '../../utils/posts';
 import {
@@ -20,13 +21,7 @@ const posts = (await getPublishedPosts(lang)).slice(0, 4);
 
 <BaseLayout lang={lang} title={t('siteTitle')} description={t('siteDescription')}>
   <section class="retro-box welcome-box">
-    <img
-      class="welcome-avatar"
-      src="/pixel-crt.png"
-      alt=""
-      width="82"
-      height="82"
-    />
+    <PixelMascot class="welcome-avatar" />
     <div class="welcome-copy">
       <p class="welcome-line">{t('welcomeLead')}</p>
       <p class="welcome-body">{t('homeIntro')}</p>

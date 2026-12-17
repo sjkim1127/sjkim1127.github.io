@@ -1,0 +1,185 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['pixel-mascot', className]}
+  viewBox="0 0 36 36"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="mascot-feet">
+    <rect x="8" y="30" width="8" height="5" fill="#23201b" />
+    <rect x="9" y="31" width="6" height="3" fill="#4e483d" />
+    <rect x="21" y="30" width="8" height="5" fill="#23201b" />
+    <rect x="22" y="31" width="6" height="3" fill="#4e483d" />
+  </g>
+
+  <g class="mascot-float">
+    <g class="mascot-antenna">
+      <rect x="16" y="0" width="3" height="2" fill="#2a2620" />
+      <rect x="17" y="2" width="1" height="4" fill="#23201b" />
+    </g>
+
+    <g class="mascot-body">
+      <rect x="3" y="6" width="30" height="24" fill="#2a2620" />
+      <rect x="4" y="7" width="28" height="22" fill="#b2ab98" />
+      <rect x="4" y="5" width="28" height="23" fill="#2a2620" />
+      <rect x="5" y="6" width="26" height="21" fill="#e0d8c2" />
+      <rect x="5" y="6" width="26" height="1" fill="#f7f2e2" />
+      <rect x="5" y="6" width="1" height="21" fill="#f7f2e2" />
+
+      <rect x="7" y="9" width="22" height="15" fill="#151918" />
+      <rect x="8" y="10" width="20" height="13" fill="#202a29" />
+
+      <rect x="9" y="19" width="3" height="2" fill="#f09390" />
+      <rect x="24" y="19" width="3" height="2" fill="#f09390" />
+
+      <g class="mascot-eyes" fill="#7ef1de">
+        <rect x="11" y="13" width="3" height="4" />
+        <rect x="22" y="13" width="3" height="4" />
+      </g>
+
+      <g class="mascot-mouth" fill="#7ef1de">
+        <rect x="16" y="18" width="1" height="1" />
+        <rect x="19" y="18" width="1" height="1" />
+        <rect x="17" y="19" width="2" height="1" />
+      </g>
+
+      <rect class="mascot-led" x="29" y="25" width="1" height="1" fill="#74e89c" />
+    </g>
+  </g>
+
+  <g class="mascot-sparkle" fill="#f6d672">
+    <rect x="1" y="7" width="1" height="1" />
+    <rect x="0" y="8" width="1" height="1" />
+    <rect x="1" y="9" width="1" height="1" />
+    <rect x="2" y="8" width="1" height="1" />
+  </g>
+</svg>
+
+<style>
+  .pixel-mascot {
+    display: block;
+    overflow: visible;
+  }
+
+  .mascot-float {
+    animation: mascot-bob 2.6s linear infinite;
+  }
+
+  .mascot-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mascot-blink 4.4s linear infinite;
+  }
+
+  .mascot-antenna {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: mascot-antenna 2.6s ease-in-out infinite;
+  }
+
+  .mascot-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mascot-sparkle 2.4s linear infinite;
+  }
+
+  .mascot-led {
+    animation: mascot-led 3.2s linear infinite;
+  }
+
+  @keyframes mascot-bob {
+    0%,
+    49.9% {
+      transform: translateY(0);
+    }
+    50%,
+    99.9% {
+      transform: translateY(-1px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes mascot-blink {
+    0%,
+    43%,
+    48%,
+    51%,
+    56%,
+    100% {
+      transform: scaleY(1);
+    }
+    45.5%,
+    53.5% {
+      transform: scaleY(0.12);
+    }
+  }
+
+  @keyframes mascot-antenna {
+    0%,
+    100% {
+      transform: rotate(-9deg);
+    }
+    50% {
+      transform: rotate(9deg);
+    }
+  }
+
+  @keyframes mascot-sparkle {
+    0%,
+    24.9% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    25%,
+    49.9% {
+      opacity: 0.35;
+      transform: scale(0.75);
+    }
+    50%,
+    74.9% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    75%,
+    99.9% {
+      opacity: 0.35;
+      transform: scale(0.75);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes mascot-led {
+    0%,
+    72%,
+    100% {
+      opacity: 1;
+    }
+    74%,
+    94% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot-float,
+    .mascot-eyes,
+    .mascot-antenna,
+    .mascot-sparkle,
+    .mascot-led {
+      animation: none;
+    }
+  }
+</style>

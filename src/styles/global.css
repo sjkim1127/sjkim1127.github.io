@@ -603,6 +603,12 @@ a:hover {
   filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.22));
 }
 
+.pixel-mascot.welcome-avatar,
+.pixel-mascot.not-found-avatar {
+  display: block;
+  flex-shrink: 0;
+}
+
 .welcome-line {
   margin: 0 0 0.4rem;
   color: var(--ink);
