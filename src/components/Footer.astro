@@ -11,11 +11,6 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <span>© {year} Sung Joo Kim · {t('footerRights')}</span>
-    <div class="footer-links">
-      <a href={`/${lang}/rss.xml`}>{t('footerRss')}</a>
-      <a href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">GitHub</a>
-    </div>
-  </div>
+  <span>© {year} Sung Joo Kim · {t('footerRights')}</span>
+  <span class="footer-tagline">{t('footerTagline')}</span>
 </footer>

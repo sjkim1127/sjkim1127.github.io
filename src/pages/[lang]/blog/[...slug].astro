@@ -46,10 +46,12 @@ alternates[otherLang] = translation ? getPostPath(translation) : localizePath(ot
 ---
 
 <BaseLayout lang={lang} title={title} description={description} alternates={alternates}>
-  <article>
+  <article class="retro-box post-box">
+    <a class="back-link retro-btn inline" href={localizePath(lang, '/blog/')}>← {t('postBack')}</a>
+
     <header class="post-header">
-      <a class="back-link" href={localizePath(lang, '/blog/')}>← {t('postBack')}</a>
-      <h1>{title}</h1>
+      <p class="post-kicker">✦ {t('navBlog')} ✦</p>
+      <h1 class="post-title">{title}</h1>
       <div class="post-meta">
         <span>
           {t('postPublished')}: <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
@@ -81,6 +83,7 @@ alternates[otherLang] = translation ? getPostPath(translation) : localizePath(ot
         )
       }
     </header>
+
     <div class="prose">
       <Content />
     </div>

@@ -1,0 +1,108 @@
+---
+import {
+  getPathWithoutLang,
+  languages,
+  localizePath,
+  useTranslations,
+  type Lang,
+} from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
+const pathname = Astro.url.pathname;
+const pathWithoutLang = getPathWithoutLang(pathname);
+
+const navItems = [
+  { href: localizePath(lang, '/'), label: t('navHome'), isActive: pathWithoutLang === '/' },
+  {
+    href: localizePath(lang, '/blog/'),
+    label: t('navBlog'),
+    isActive: pathWithoutLang.startsWith('/blog'),
+  },
+  {
+    href: localizePath(lang, '/about/'),
+    label: t('navAbout'),
+    isActive: pathWithoutLang.startsWith('/about'),
+  },
+];
+---
+
+<aside class="sidebar sidebar-left" aria-label={t('sidebarNav')}>
+  <section class="retro-box counter-box">
+    <h2 class="box-title">{t('visitorCount')}</h2>
+    <div class="counter-frame">
+      <div class="counter" aria-hidden="true">
+        {
+          Array.from({ length: 6 }).map(() => (
+            <span data-counter-digit>0</span>
+          ))
+        }
+      </div>
+    </div>
+    <p class="counter-caption">{t('visitorCaption')}</p>
+  </section>
+
+  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarNav')}>
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('sidebarMain')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="nav-stack">
+      {
+        navItems.map((item) => (
+          <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+
+  <section class="retro-box sidebar-nav-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('sidebarElsewhere')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="nav-stack">
+      <a class="retro-btn" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
+        GitHub ↗
+      </a>
+      <a class="retro-btn" href={`/${lang}/rss.xml`}>RSS / XML</a>
+    </div>
+  </section>
+
+  <section class="retro-box sidebar-nav-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('sidebarLanguage')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="nav-stack">
+      {
+        (Object.keys(languages) as Lang[]).map((code) => (
+          <a
+            class="retro-btn"
+            href={alternates[code]}
+            hreflang={code}
+            lang={code}
+            data-lang-switch={code}
+            aria-current={code === lang ? 'page' : undefined}
+          >
+            {languages[code]}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="sidebar-ornament" aria-hidden="true">
+    <span>✞</span>
+  </div>
+</aside>

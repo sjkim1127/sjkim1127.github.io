@@ -1,0 +1,20 @@
+---
+const badges = [
+  { label: 'hand-coded', className: 'badge-cream' },
+  { label: 'astro + github pages', className: 'badge-black' },
+  { label: 'en / 한국어', className: 'badge-teal' },
+  { label: 'rss inside', className: 'badge-red' },
+  { label: 'y2k forever', className: 'badge-yellow' },
+  { label: 'no trackers', className: 'badge-grey' },
+];
+---
+
+<div class="badge-strip" role="list" aria-label="site badges">
+  {
+    badges.map((badge) => (
+      <span class:list={['pixel-badge', badge.className]} role="listitem">
+        {badge.label}
+      </span>
+    ))
+  }
+</div>

@@ -11,26 +11,34 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t('aboutTitle')} description={t('aboutLead')}>
-  <header class="page-header">
-    <p class="eyebrow">{t('aboutEyebrow')}</p>
-    <h1>{t('aboutTitle')}</h1>
-    <p class="lead">{t('aboutLead')}</p>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('aboutEyebrow')} ✦</p>
+    <h1 class="page-title">{t('aboutTitle')}</h1>
+    <p class="page-lead">{t('aboutLead')}</p>
   </header>
 
-  <div class="about-grid">
-    <div class="about-card prose">
-      <p>{t('aboutBodyOne')}</p>
-      <p>{t('aboutBodyTwo')}</p>
-      <p>
-        {t('aboutContact')}
-        {' '}
-        <a href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">GitHub</a>
-      </p>
-    </div>
-    <div class="actions" style="margin-top: 0">
-      <a class="button" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
+  <section class="retro-box prose">
+    <p>{t('aboutBodyOne')}</p>
+    <p>{t('aboutBodyTwo')}</p>
+    <p>
+      {t('aboutContact')}
+      {' '}
+      <a href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">GitHub</a>
+    </p>
+    <div class="actions">
+      <a class="retro-btn inline" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
         {t('aboutGithub')} ↗
       </a>
     </div>
-  </div>
+  </section>
+
+  <section class="retro-box colophon-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('aboutColophonTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <p>{t('colophonBody')}</p>
+    <p>{t('colophonBodyTwo')}</p>
+  </section>
 </BaseLayout>

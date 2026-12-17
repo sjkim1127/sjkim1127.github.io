@@ -1,0 +1,84 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+import { formatDate, getPostPath, getPublishedPosts } from '../utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const recentPosts = (await getPublishedPosts(lang)).slice(0, 4);
+const updates = [t('updateOne'), t('updateTwo'), t('updateThree')];
+---
+
+<aside class="sidebar sidebar-right">
+  <section class="retro-box updates-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('updatesTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <ul class="update-list">
+      {
+        updates.map((update) => (
+          <li>{update}</li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="dark-widget" aria-label={t('recentPostsTitle')}>
+    <div class="dark-widget-title">
+      <span class="red-mark" aria-hidden="true">✦</span>
+      {t('recentPostsTitle')}
+    </div>
+    {
+      recentPosts.length > 0 ? (
+        <ul class="dark-list">
+          {recentPosts.map((post, index) => (
+            <li>
+              <a href={getPostPath(post)}>
+                <span class:list={['tiny-thumb', `thumb-${index % 4}`]} aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="dark-item-copy">
+                  <strong>{post.data.title}</strong>
+                  <small>{formatDate(post.data.pubDate, lang)}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="dark-empty">{t('blogEmpty')}</p>
+      )
+    }
+  </section>
+
+  <section class="retro-box now-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('currentlyTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <ul class="now-list">
+      <li>
+        <span class="now-label">{t('nowStatusLabel')}</span>
+        <span class="now-value"><span class="online-dot" aria-hidden="true"></span>{t('nowStatusValue')}</span>
+      </li>
+      <li>
+        <span class="now-label">{t('nowBuildingLabel')}</span>
+        <span class="now-value">{t('nowBuildingValue')}</span>
+      </li>
+      <li>
+        <span class="now-label">{t('nowReadingLabel')}</span>
+        <span class="now-value">{t('nowReadingValue')}</span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="sidebar-ornament right" aria-hidden="true">
+    <span>✞</span>
+  </div>
+</aside>

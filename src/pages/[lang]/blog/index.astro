@@ -14,21 +14,28 @@ const posts = await getPublishedPosts(lang);
 ---
 
 <BaseLayout lang={lang} title={t('blogTitle')} description={t('blogDescription')}>
-  <header class="page-header">
-    <p class="eyebrow">{t('navBlog')}</p>
-    <h1>{t('blogTitle')}</h1>
-    <p class="lead">{t('blogDescription')}</p>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navBlog')} ✦</p>
+    <h1 class="page-title">{t('blogTitle')}</h1>
+    <p class="page-lead">{t('blogDescription')}</p>
   </header>
 
-  {
-    posts.length > 0 ? (
-      <ul class="post-list">
-        {posts.map((post) => (
-          <PostCard post={post} />
-        ))}
-      </ul>
-    ) : (
-      <p>{t('blogEmpty')}</p>
-    )
-  }
+  <section class="retro-box list-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('blogIndexHeading')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    {
+      posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-note">{t('blogEmpty')}</p>
+      )
+    }
+  </section>
 </BaseLayout>
