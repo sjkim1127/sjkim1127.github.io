@@ -42,6 +42,21 @@ const moreNav = [
 ---
 
 <aside class="sidebar sidebar-left" aria-label={t('sidebarNav')}>
+  <button
+    type="button"
+    class="retro-btn mobile-menu-toggle"
+    data-menu-toggle
+    aria-expanded="false"
+    aria-controls="sidebar-panel"
+    data-open-label={t('mobileMenuOpen')}
+    data-close-label={t('mobileMenuClose')}
+  >
+    <span class="mobile-menu-icon" aria-hidden="true">☰</span>
+    <span data-menu-label>{t('mobileMenuOpen')}</span>
+    <span class="mobile-menu-caret" aria-hidden="true">▾</span>
+  </button>
+
+  <div class="sidebar-left-panel" id="sidebar-panel" data-open="false">
   <section class="retro-box counter-box">
     <h2 class="box-title">{t('visitorCount')}</h2>
     <div class="counter-frame">
@@ -151,5 +166,6 @@ const moreNav = [
 
   <div class="sidebar-ornament" aria-hidden="true">
     <span>✞</span>
+  </div>
   </div>
 </aside>

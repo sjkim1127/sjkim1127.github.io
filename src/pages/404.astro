@@ -6,7 +6,13 @@ import { useTranslations } from '../i18n/ui';
 const t = useTranslations('en');
 ---
 
-<BaseLayout lang="en" title={t('notFoundTitle')} description={t('notFoundDescription')}>
+<BaseLayout
+  lang="en"
+  title={t('notFoundTitle')}
+  description={t('notFoundDescription')}
+  alternates={{ en: '/en/', ko: '/ko/' }}
+  hasTranslation={false}
+>
   <section class="retro-box not-found">
     <PixelMascot class="not-found-avatar" />
     <p class="page-kicker">✦ error 404 ✦</p>

@@ -2,10 +2,12 @@
 import '@fontsource/pixelify-sans/400.css';
 import '@fontsource/pixelify-sans/600.css';
 import '@fontsource/pixelify-sans/700.css';
-import '@fontsource/vt323/400.css';
 import '@fontsource/silkscreen/400.css';
 import '@fontsource/silkscreen/700.css';
 import '@fontsource/unifrakturmaguntia/400.css';
+import '@fontsource-variable/source-serif-4/standard.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import 'galmuri/dist/galmuri.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -25,9 +27,10 @@ interface Props {
   title: string;
   description: string;
   alternates?: Partial<Record<Lang, string>>;
+  hasTranslation?: boolean;
 }
 
-const { lang, title, description, alternates } = Astro.props;
+const { lang, title, description, alternates, hasTranslation = true } = Astro.props;
 const t = useTranslations(lang);
 const siteTitle = t('siteTitle');
 const fullTitle = title === siteTitle ? siteTitle : `${title} — ${siteTitle}`;
@@ -40,8 +43,10 @@ const resolvedAlternates: Record<Lang, string> = {
 };
 
 const canonicalURL = new URL(pathname, Astro.site);
-const alternateURL = resolvedAlternates[lang === 'en' ? 'ko' : 'en'];
-const alternateURLFull = new URL(alternateURL, Astro.site);
+const otherLang: Lang = lang === 'en' ? 'ko' : 'en';
+const alternateURLFull = new URL(resolvedAlternates[otherLang], Astro.site);
+const locale = lang === 'ko' ? 'ko_KR' : 'en_US';
+const alternateLocale = otherLang === 'ko' ? 'ko_KR' : 'en_US';
 ---
 
 <!doctype html>
@@ -55,14 +60,19 @@ const alternateURLFull = new URL(alternateURL, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang={lang} href={canonicalURL} />
-    <link rel="alternate" hreflang={lang === 'en' ? 'ko' : 'en'} href={alternateURLFull} />
+    {hasTranslation && <link rel="alternate" hreflang={otherLang} href={alternateURLFull} />}
     <link rel="alternate" type="application/rss+xml" title={`${siteTitle} (${lang})`} href={`/${lang}/rss.xml`} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={locale} />
+    {hasTranslation && <meta property="og:locale:alternate" content={alternateLocale} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content={siteTitle} />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
   </head>
   <body>
     <div class="site-shell">
@@ -92,6 +102,7 @@ const alternateURLFull = new URL(alternateURL, Astro.site);
             el.textContent = text[index] ?? '0';
           });
         }
+
         document.querySelectorAll('[data-lang-switch]').forEach((link) => {
           link.addEventListener('click', () => {
             try {
@@ -99,6 +110,21 @@ const alternateURLFull = new URL(alternateURL, Astro.site);
             } catch {}
           });
         });
+
+        const toggle = document.querySelector('[data-menu-toggle]');
+        const panel = document.getElementById('sidebar-panel');
+        if (toggle && panel) {
+          const label = toggle.querySelector('[data-menu-label]');
+          const setOpen = (open) => {
+            panel.dataset.open = String(open);
+            toggle.setAttribute('aria-expanded', String(open));
+            if (label) {
+              label.textContent = open ? toggle.dataset.closeLabel || '' : toggle.dataset.openLabel || '';
+            }
+          };
+          toggle.addEventListener('click', () => setOpen(panel.dataset.open !== 'true'));
+          setOpen(false);
+        }
       })();
     </script>
   </body>

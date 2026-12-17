@@ -3,6 +3,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://sjkim1127.dev',
+  build: {
+    inlineStylesheets: 'always',
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ko'],
@@ -19,15 +22,5 @@ export default defineConfig({
       },
     },
   },
-  integrations: [
-    sitemap({
-      i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en',
-          ko: 'ko',
-        },
-      },
-    }),
-  ],
+  integrations: [sitemap()],
 });

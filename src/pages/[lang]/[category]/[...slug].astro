@@ -53,7 +53,13 @@ alternates[otherLang] = translation
   : localizePath(otherLang, `/${category}/`);
 ---
 
-<BaseLayout lang={lang} title={title} description={description} alternates={alternates}>
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  alternates={alternates}
+  hasTranslation={Boolean(translation)}
+>
   <article class="retro-box post-box">
     <a class="back-link retro-btn inline" href={localizePath(lang, `/${category}/`)}>
       ← {sectionTitle}

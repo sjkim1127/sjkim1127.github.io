@@ -19,7 +19,10 @@
   --font-korean: 'Galmuri11', 'Pixelify Sans', sans-serif;
   --font-label: 'Silkscreen', 'Galmuri11', monospace;
   --font-gothic: 'UnifrakturMaguntia', 'Galmuri11', serif;
-  --font-mono: 'VT323', 'Galmuri11', monospace;
+  --font-reading-en: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-reading-ko: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', sans-serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --page-width: 1180px;
 }
 
@@ -189,6 +192,12 @@ a:hover {
   grid-area: left;
 }
 
+.sidebar-left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .content-col {
   grid-area: main;
   display: flex;
@@ -289,6 +298,10 @@ a:hover {
   font-size: 0.78rem;
 }
 
+.mobile-menu-toggle {
+  display: none;
+}
+
 .nav-stack {
   display: flex;
   flex-direction: column;
@@ -348,14 +361,15 @@ a:hover {
   margin: 0;
   color: var(--muted);
   font-family: var(--font-label);
-  font-size: 0.46rem;
-  letter-spacing: 0.03em;
+  font-size: 0.49rem;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
 :lang(ko) .counter-caption {
   font-family: var(--font-korean);
-  font-size: 0.58rem;
+  font-size: 0.62rem;
 }
 
 .sidebar-nav-box .box-title {
@@ -1002,8 +1016,14 @@ a:hover {
 
 .prose {
   color: var(--ink);
-  font-size: 0.84rem;
-  line-height: 1.85;
+  font-family: var(--font-reading-en);
+  font-size: clamp(1.05rem, 2.2vw, 1.12rem);
+  line-height: 1.8;
+}
+
+:lang(ko) .prose {
+  font-family: var(--font-reading-ko);
+  word-break: keep-all;
 }
 
 .prose > :first-child {
@@ -1019,16 +1039,23 @@ a:hover {
 .prose h4 {
   margin: 1.9rem 0 0.55rem;
   color: var(--ink);
-  font-family: var(--font-pixel);
+  font-family: var(--font-reading-en);
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.025em;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+:lang(ko) .prose h2,
+:lang(ko) .prose h3,
+:lang(ko) .prose h4 {
+  font-family: var(--font-reading-ko);
+  letter-spacing: -0.02em;
 }
 
 .prose h2 {
   padding-bottom: 0.3rem;
   border-bottom: 1px dashed var(--line-soft);
-  font-size: 1.24rem;
+  font-size: 1.42rem;
 }
 
 .prose h2::before {
@@ -1037,11 +1064,11 @@ a:hover {
 }
 
 .prose h3 {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
 }
 
 .prose h4 {
-  font-size: 0.94rem;
+  font-size: 1.04rem;
 }
 
 .prose p,
@@ -1102,8 +1129,8 @@ a:hover {
   border: 1px solid #c4c4bc;
   background: var(--code-bg);
   color: #8a221b;
-  font-family: var(--font-mono);
-  font-size: 0.94em;
+  font-family: var(--font-code);
+  font-size: 0.86em;
 }
 
 .prose pre {
@@ -1114,9 +1141,9 @@ a:hover {
     inset 0 0 0 1px #fff,
     3px 3px 0 rgba(0, 0, 0, 0.3);
   overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-family: var(--font-code);
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 
 .prose pre code {
@@ -1134,7 +1161,7 @@ a:hover {
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8rem;
+  font-size: 0.88em;
 }
 
 .prose th,
@@ -1332,14 +1359,42 @@ a:hover {
   }
 
   .sidebar-left {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
   }
 
-  .sidebar-left .counter-box,
-  .sidebar-left > .sidebar-nav-box {
-    grid-column: 1 / -1;
+  .mobile-menu-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0.5rem 0.7rem 0.46rem;
+    font-size: 0.82rem;
+  }
+
+  html:not(.js) .mobile-menu-toggle {
+    display: none;
+  }
+
+  .mobile-menu-toggle[aria-expanded='true'] .mobile-menu-caret {
+    transform: rotate(180deg);
+  }
+
+  .mobile-menu-caret {
+    transition: transform 160ms ease;
+  }
+
+  .sidebar-left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .js .sidebar-left-panel[data-open='false'] {
+    display: none;
   }
 
   .sidebar-left .nav-stack {
@@ -1395,7 +1450,7 @@ a:hover {
   }
 
   .prose pre {
-    font-size: 0.84rem;
+    font-size: 0.8rem;
   }
 }
 
