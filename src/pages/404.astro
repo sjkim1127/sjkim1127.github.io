@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations } from '../i18n/ui';
+
+const t = useTranslations('en');
+---
+
+<BaseLayout lang="en" title={t('notFoundTitle')} description={t('notFoundDescription')}>
+  <section class="not-found">
+    <p class="eyebrow">404</p>
+    <h1>{t('notFoundTitle')}</h1>
+    <p class="lead">{t('notFoundDescription')}</p>
+    <p lang="ko">찾으시는 페이지가 없거나 다른 곳으로 이동되었습니다.</p>
+    <div class="actions" style="justify-content: center">
+      <a class="button" href="/en/">{t('notFoundHome')}</a>
+      <a class="button button-secondary" href="/ko/" lang="ko">한국어 홈으로</a>
+    </div>
+  </section>
+</BaseLayout>

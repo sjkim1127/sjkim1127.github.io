@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('aboutTitle')} description={t('aboutLead')}>
+  <header class="page-header">
+    <p class="eyebrow">{t('aboutEyebrow')}</p>
+    <h1>{t('aboutTitle')}</h1>
+    <p class="lead">{t('aboutLead')}</p>
+  </header>
+
+  <div class="about-grid">
+    <div class="about-card prose">
+      <p>{t('aboutBodyOne')}</p>
+      <p>{t('aboutBodyTwo')}</p>
+      <p>
+        {t('aboutContact')}
+        {' '}
+        <a href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">GitHub</a>
+      </p>
+    </div>
+    <div class="actions" style="margin-top: 0">
+      <a class="button" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
+        {t('aboutGithub')} ↗
+      </a>
+    </div>
+  </div>
+</BaseLayout>

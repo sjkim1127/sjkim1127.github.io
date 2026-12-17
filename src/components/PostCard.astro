@@ -1,0 +1,30 @@
+---
+import type { BlogPost } from '../utils/posts';
+import { formatDate, getPostPath } from '../utils/posts';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, lang, tags } = post.data;
+---
+
+<li>
+  <a class="post-card" href={getPostPath(post)}>
+    <div class="post-card-meta">
+      <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+      {
+        tags.length > 0 && (
+          <span class="post-tags">
+            {tags.map((tag) => (
+              <span class="tag">#{tag}</span>
+            ))}
+          </span>
+        )
+      }
+    </div>
+    <h3 class="post-card-title">{title}</h3>
+    {description && <p class="post-card-description">{description}</p>}
+  </a>
+</li>

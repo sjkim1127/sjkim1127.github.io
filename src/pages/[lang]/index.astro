@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { languages, localizePath, useTranslations, type Lang } from '../../i18n/ui';
+import { getPublishedPosts } from '../../utils/posts';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const posts = (await getPublishedPosts(lang)).slice(0, 5);
+---
+
+<BaseLayout lang={lang} title={t('siteTitle')} description={t('siteDescription')}>
+  <section class="hero">
+    <p class="eyebrow">{t('homeEyebrow')}</p>
+    <h1>{t('homeTitle')}</h1>
+    <p class="lead">{t('homeIntro')}</p>
+    <div class="actions">
+      <a class="button" href={localizePath(lang, '/blog/')}>{t('navBlog')}</a>
+      <a class="button button-secondary" href={localizePath(lang, '/about/')}>{t('homeAboutLink')}</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="latest-posts">
+    <div class="section-heading-row">
+      <h2 class="section-heading" id="latest-posts">{t('homeLatest')}</h2>
+      <a class="section-link" href={localizePath(lang, '/blog/')}>{t('homeViewAll')} →</a>
+    </div>
+    {
+      posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </ul>
+      ) : (
+        <p>{t('blogEmpty')}</p>
+      )
+    }
+  </section>
+</BaseLayout>

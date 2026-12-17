@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seongju Kim</title>
+    <meta name="description" content="Personal website and technical research blog of Seongju Kim." />
+    <link rel="canonical" href="https://sjkim1127.dev/en/" />
+    <meta http-equiv="refresh" content="0;url=/en/" />
+    <script is:inline>
+      (() => {
+        let lang = 'en';
+        try {
+          const stored = localStorage.getItem('preferred-lang');
+          if (stored === 'ko' || stored === 'en') {
+            lang = stored;
+          } else if ((navigator.language || '').toLowerCase().startsWith('ko')) {
+            lang = 'ko';
+          }
+        } catch {}
+        location.replace('/' + lang + '/' + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p style="font-family: sans-serif; padding: 2rem">
+      <a href="/en/">English</a> · <a href="/ko/">한국어</a>
+    </p>
+  </body>
+</html>
