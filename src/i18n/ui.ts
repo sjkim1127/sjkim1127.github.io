@@ -40,12 +40,13 @@ export const ui = {
     postUpdated: 'Updated',
     aboutEyebrow: 'About',
     aboutTitle: 'About',
-    aboutLead:
-      "Hi, I'm Sung Joo Kim — a software engineer and researcher, and the person behind Fission.",
+    aboutLead: "Hi, I'm Sung Joo Kim. I was born in 2004 and live in South Korea.",
     aboutBodyOne:
-      'This site is a record of the things I make and think about: software and systems, research experiments, essays on determinism and AI, everyday life, and the music and animation I enjoy.',
+      "I love building software, analyzing it, and understanding what happens inside. I mainly work in Rust and am interested in reverse engineering, decompilers, program analysis, and systems programming. I'm currently building Fission, an open-source binary analysis framework.",
     aboutBodyTwo:
-      'I write in both English and Korean. You can switch languages from the sidebar at any time.',
+      'Outside computers, I enjoy music, animation, and philosophy — especially questions about determinism, free will, consciousness, and existence. Sometimes I turn these ideas into software.',
+    aboutBodyThree:
+      'This site is my personal corner of the internet, not tied to any single topic. I write about what I learn, failed experiments, small discoveries, and everyday thoughts. My views may change over time, and I want to keep even those changes as part of the record.',
     aboutContact: 'You can find my code, projects, and experiments on GitHub.',
     aboutGithub: 'Visit GitHub',
     aboutColophonTitle: 'colophon',
@@ -125,11 +126,13 @@ export const ui = {
     postUpdated: '수정일',
     aboutEyebrow: '소개',
     aboutTitle: '소개',
-    aboutLead: '안녕하세요, Sung Joo Kim입니다. 소프트웨어 엔지니어이자 연구자이며, Fission을 만들고 있습니다.',
+    aboutLead: '안녕하세요, 김성주입니다. 2004년생이고 대한민국에 살고 있습니다.',
     aboutBodyOne:
-      '이 사이트에는 제가 만들고 생각하는 것들을 기록합니다. 소프트웨어와 시스템, 연구 실험, 결정론과 AI에 대한 에세이, 일상, 그리고 좋아하는 음악과 애니메이션까지요.',
+      '소프트웨어를 만들고, 분석하고, 그 내부에서 무슨 일이 일어나는지 알아가는 것을 좋아합니다. 주로 Rust를 사용하며 리버스 엔지니어링, 디컴파일러, 프로그램 분석, 시스템 프로그래밍에 관심이 있습니다. 현재는 Fission이라는 오픈소스 바이너리 분석 프레임워크를 개발하고 있습니다.',
     aboutBodyTwo:
-      '모든 글은 영어와 한국어로 작성됩니다. 사이드바에서 언제든 언어를 전환할 수 있습니다.',
+      '컴퓨터 외에도 음악, 애니메이션, 철학을 좋아합니다. 특히 결정론과 자유의지, 인간의 의식과 존재에 관한 질문에 관심이 많고, 가끔은 이런 생각을 소프트웨어로 구현해 보기도 합니다.',
+    aboutBodyThree:
+      '이곳은 특정한 주제나 목적에 얽매이지 않는 저의 개인적인 인터넷 공간입니다. 개발 과정에서 배운 것들, 실패한 실험, 사소한 발견, 그리고 평소에 하는 생각들을 기록하려 합니다. 모든 글이 정답을 담고 있지는 않으며, 시간이 지나며 바뀌는 생각까지도 기록의 일부로 남기고 싶습니다.',
     aboutContact: '코드와 프로젝트, 실험들은 GitHub에서 확인할 수 있습니다.',
     aboutGithub: 'GitHub 방문하기',
     aboutColophonTitle: '콜로폰',

@@ -1,26 +1,25 @@
 ---
-title: "Hello, world"
-description: "Opening a personal corner of the web for engineering, research, essays, everyday life, and things I enjoy."
+title: "Hello, I'm Sung Joo Kim"
+description: "A first introduction: software, reverse engineering, Fission, and the music, animation, and philosophy I love."
 pubDate: 2026-12-18
-tags: ["meta"]
+tags: ["introduction"]
 lang: "en"
 category: "diary"
 translationKey: "hello-world"
 ---
 
-Welcome to my personal corner of the web.
+Hello, I'm Sung Joo Kim.
 
-This is not just a project log or a developer blog — it is a place for the things I make and think about as one person. I will write about software and systems in **Engineering**, experiments and deep dives in **Research**, longer thoughts on determinism and AI in **Essays**, small everyday notes in **Diary**, and music, animation, and other favorites in **Interests**.
+I was born in 2004 and live in South Korea.
 
-Every post is available in both **English** and **Korean**, and you can switch languages at any time using the sidebar.
+I like making software, analyzing it, and figuring out what happens inside it. I mainly use Rust and am interested in reverse engineering, decompilers, program analysis, and systems programming.
 
-## What to expect
+Currently, I am developing Fission, an open-source binary analysis framework. I enjoy using existing tools, but I get even more excited by understanding how those tools work and building them myself.
 
-- Engineering notes on software, systems, Rust, and projects like Fission
-- Research experiments on solvers, decompilers, and algorithms
-- Essays and everyday diary entries
-- Things I enjoy away from the keyboard
+Beyond computers, I love music, animation, and philosophy. In particular, I am drawn to questions about determinism and free will, human consciousness, and existence. Sometimes I try to express these ideas in software.
 
-If you would like to follow along or get in touch, take a look at my [GitHub](https://github.com/sjkim1127).
+This is my personal internet space, not bound to any particular topic or purpose. I want to record what I learn while building software, failed experiments, small discoveries, and the thoughts I have along the way.
 
-Thanks for stopping by.
+Not everything here will be correct. My thoughts may change over time, and I may write things that contradict what I wrote in the past. I want to keep those changes as part of the record too.
+
+Anyway, welcome to my little corner of the internet.
