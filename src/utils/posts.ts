@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n/ui';
+import type { Section } from '../data/sections';
 
 export type BlogPost = CollectionEntry<'blog'>;
 
@@ -12,13 +13,16 @@ export function getPostSlug(post: BlogPost): string {
 }
 
 export function getPostPath(post: BlogPost): string {
-  return `/${post.data.lang}/blog/${getPostSlug(post)}/`;
+  return `/${post.data.lang}/${post.data.category}/${getPostSlug(post)}/`;
 }
 
-export async function getPublishedPosts(lang?: Lang): Promise<BlogPost[]> {
+export async function getPublishedPosts(lang?: Lang, category?: Section): Promise<BlogPost[]> {
   const posts = await getCollection(
     'blog',
-    (post) => !post.data.draft && (lang === undefined || post.data.lang === lang),
+    (post) =>
+      !post.data.draft &&
+      (lang === undefined || post.data.lang === lang) &&
+      (category === undefined || post.data.category === category),
   );
 
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());

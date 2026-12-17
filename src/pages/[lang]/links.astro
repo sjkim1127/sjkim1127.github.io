@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { favoriteLinks } from '../../data/links';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const findMeLinks = [
+  {
+    name: 'GitHub',
+    href: 'https://github.com/sjkim1127',
+    note: t('linksGithubNote'),
+    external: true,
+  },
+  {
+    name: 'Fission',
+    href: 'https://github.com/fission-systems/Fission',
+    note: t('linksFissionNote'),
+    external: true,
+  },
+  {
+    name: t('linksRssLabel'),
+    href: `/${lang}/rss.xml`,
+    note: t('linksRssNote'),
+    external: false,
+  },
+];
+---
+
+<BaseLayout lang={lang} title={t('navLinks')} description={t('linksLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navLinks')} ✦</p>
+    <h1 class="page-title">{t('navLinks')}</h1>
+    <p class="page-lead">{t('linksLead')}</p>
+  </header>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('linksFindMeTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="link-grid">
+      {
+        findMeLinks.map((link) => (
+          <a
+            class="retro-link"
+            href={link.href}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            target={link.external ? '_blank' : undefined}
+          >
+            <strong>{link.name}{link.external ? ' ↗' : ''}</strong>
+            <span>{link.note}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('linksFavoritesTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    {
+      favoriteLinks.length > 0 ? (
+        <div class="link-grid">
+          {favoriteLinks.map((link) => (
+            <a class="retro-link" href={link.href} rel="noopener noreferrer" target="_blank">
+              <strong>{link.name} ↗</strong>
+              <span>{link.description[lang]}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="under-construction">{t('linksFavoritesEmpty')}</div>
+      )
+    }
+  </section>
+</BaseLayout>

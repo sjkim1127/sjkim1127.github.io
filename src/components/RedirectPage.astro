@@ -1,0 +1,26 @@
+---
+interface Props {
+  lang: string;
+  target: string;
+}
+
+const { lang, target } = Astro.props;
+const absolute = new URL(target, Astro.site ?? 'https://sjkim1127.dev');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={absolute} />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p><a href={target}>Redirecting…</a></p>
+  </body>
+</html>

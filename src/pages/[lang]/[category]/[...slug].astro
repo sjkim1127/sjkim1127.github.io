@@ -1,0 +1,101 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  getOtherLang,
+  localizePath,
+  useTranslations,
+  type Lang,
+} from '../../../i18n/ui';
+import { getSectionTitle } from '../../../data/sections';
+import {
+  findTranslation,
+  formatDate,
+  getPostPath,
+  getPostSlug,
+  getPublishedPosts,
+  type BlogPost,
+} from '../../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: {
+      lang: post.data.lang,
+      category: post.data.category,
+      slug: getPostSlug(post),
+    },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags, lang, category } = post.data;
+const t = useTranslations(lang);
+const sectionTitle = getSectionTitle(category, lang);
+
+const allPosts = await getPublishedPosts();
+const otherLang = getOtherLang(lang);
+const translation = findTranslation(allPosts, post, otherLang);
+
+const alternates: Record<Lang, string> = {
+  en: localizePath('en', '/archive/'),
+  ko: localizePath('ko', '/archive/'),
+};
+alternates[lang] = getPostPath(post);
+alternates[otherLang] = translation
+  ? getPostPath(translation)
+  : localizePath(otherLang, `/${category}/`);
+---
+
+<BaseLayout lang={lang} title={title} description={description} alternates={alternates}>
+  <article class="retro-box post-box">
+    <a class="back-link retro-btn inline" href={localizePath(lang, `/${category}/`)}>
+      ← {sectionTitle}
+    </a>
+
+    <header class="post-header">
+      <p class="post-kicker">✦ {sectionTitle} ✦</p>
+      <h1 class="post-title">{title}</h1>
+      <div class="post-meta">
+        <span>
+          {t('postPublished')}: <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+        </span>
+        {
+          updatedDate && (
+            <span>
+              {t('postUpdated')}: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, lang)}</time>
+            </span>
+          )
+        }
+        {
+          tags.length > 0 && (
+            <span class="post-tags">
+              {tags.map((tag) => (
+                <span class="tag">#{tag}</span>
+              ))}
+            </span>
+          )
+        }
+      </div>
+      {
+        translation && (
+          <p class="translation-note">
+            {t('postTranslation')}: <a href={getPostPath(translation)} hreflang={otherLang} lang={otherLang}>
+              {otherLang === 'ko' ? '한국어' : 'English'}
+            </a>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

@@ -6,6 +6,7 @@ import {
   useTranslations,
   type Lang,
 } from '../i18n/ui';
+import { contentSections, getSectionTitle } from '../data/sections';
 
 interface Props {
   lang: Lang;
@@ -17,17 +18,25 @@ const t = useTranslations(lang);
 const pathname = Astro.url.pathname;
 const pathWithoutLang = getPathWithoutLang(pathname);
 
-const navItems = [
+const mainNav = [
   { href: localizePath(lang, '/'), label: t('navHome'), isActive: pathWithoutLang === '/' },
-  {
-    href: localizePath(lang, '/blog/'),
-    label: t('navBlog'),
-    isActive: pathWithoutLang.startsWith('/blog'),
-  },
   {
     href: localizePath(lang, '/about/'),
     label: t('navAbout'),
     isActive: pathWithoutLang.startsWith('/about'),
+  },
+];
+
+const moreNav = [
+  {
+    href: localizePath(lang, '/links/'),
+    label: t('navLinks'),
+    isActive: pathWithoutLang.startsWith('/links'),
+  },
+  {
+    href: localizePath(lang, '/archive/'),
+    label: t('navArchive'),
+    isActive: pathWithoutLang.startsWith('/archive'),
   },
 ];
 ---
@@ -55,7 +64,45 @@ const navItems = [
     </h2>
     <div class="nav-stack">
       {
-        navItems.map((item) => (
+        mainNav.map((item) => (
+          <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+
+  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarWriting')}>
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('sidebarWriting')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="nav-stack">
+      {
+        contentSections.map((section) => (
+          <a
+            class="retro-btn"
+            href={localizePath(lang, `/${section}/`)}
+            aria-current={pathWithoutLang.startsWith(`/${section}`) ? 'page' : undefined}
+          >
+            {getSectionTitle(section, lang)}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+
+  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarMore')}>
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('sidebarMore')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="nav-stack">
+      {
+        moreNav.map((item) => (
           <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
             {item.label}
           </a>

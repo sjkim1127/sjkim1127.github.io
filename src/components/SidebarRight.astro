@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Lang } from '../i18n/ui';
 import { formatDate, getPostPath, getPublishedPosts } from '../utils/posts';
+import { getSectionTitle } from '../data/sections';
 
 interface Props {
   lang: Lang;
@@ -44,7 +45,7 @@ const updates = [t('updateOne'), t('updateTwo'), t('updateThree')];
                 </span>
                 <span class="dark-item-copy">
                   <strong>{post.data.title}</strong>
-                  <small>{formatDate(post.data.pubDate, lang)}</small>
+                  <small>{getSectionTitle(post.data.category, lang)} · {formatDate(post.data.pubDate, lang)}</small>
                 </span>
               </a>
             </li>

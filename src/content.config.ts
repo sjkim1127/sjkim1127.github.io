@@ -11,6 +11,7 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     lang: z.enum(['en', 'ko']),
+    category: z.enum(['engineering', 'research', 'essays', 'diary', 'interests']),
     translationKey: z.string(),
     draft: z.boolean().default(false),
   }),

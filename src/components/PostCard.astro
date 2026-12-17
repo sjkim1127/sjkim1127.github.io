@@ -1,18 +1,20 @@
 ---
 import type { BlogPost } from '../utils/posts';
 import { formatDate, getPostPath } from '../utils/posts';
+import { getSectionTitle } from '../data/sections';
 
 interface Props {
   post: BlogPost;
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, lang, tags } = post.data;
+const { title, description, pubDate, lang, tags, category } = post.data;
 ---
 
 <li>
   <a class="post-card" href={getPostPath(post)}>
     <div class="post-card-meta">
+      <span class="post-category">{getSectionTitle(category, lang)}</span>
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
       {
         tags.length > 0 && (
