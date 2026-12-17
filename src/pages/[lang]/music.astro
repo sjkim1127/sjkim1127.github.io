@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { musicEntries } from '../../data/music';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const groups = [
+  { type: 'album', title: t('musicAlbumsTitle') },
+  { type: 'artist', title: t('musicArtistsTitle') },
+  { type: 'track', title: t('musicTracksTitle') },
+]
+  .map((group) => ({
+    ...group,
+    items: musicEntries.filter((entry) => entry.type === group.type),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<BaseLayout lang={lang} title={t('navMusic')} description={t('musicLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navMusic')} ✦</p>
+    <h1 class="page-title">{t('navMusic')}</h1>
+    <p class="page-lead">{t('musicLead')}</p>
+  </header>
+
+  {
+    groups.length > 0 ? (
+      groups.map((group) => (
+        <section class="retro-box">
+          <h2 class="box-title">
+            <span class="flourish" aria-hidden="true">✦</span>
+            {group.title}
+            <span class="flourish" aria-hidden="true">✦</span>
+          </h2>
+          <div class="section-grid">
+            {group.items.map((entry) => (
+              <article class="section-card">
+                <strong>
+                  {entry.href ? (
+                    <a href={entry.href} rel="noopener noreferrer" target="_blank">
+                      {entry.title} ↗
+                    </a>
+                  ) : (
+                    entry.title
+                  )}
+                </strong>
+                {(entry.artist || entry.year) && (
+                  <span class="media-meta">{[entry.artist, entry.year].filter(Boolean).join(' · ')}</span>
+                )}
+                {entry.note[lang] && <span>{entry.note[lang]}</span>}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))
+    ) : (
+      <section class="retro-box">
+        <h2 class="box-title">
+          <span class="flourish" aria-hidden="true">✦</span>
+          {t('navMusic')}
+          <span class="flourish" aria-hidden="true">✦</span>
+        </h2>
+        <div class="under-construction">{t('musicEmpty')}</div>
+      </section>
+    )
+  }
+</BaseLayout>

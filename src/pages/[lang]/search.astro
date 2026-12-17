@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const translations =
+  lang === 'ko'
+    ? {
+        clear_search: '지우기',
+        load_more: '더 불러오기',
+        search_label: '사이트 검색',
+        filters: '필터',
+        no_results: '검색 결과가 없습니다',
+      }
+    : {
+        clear_search: 'Clear',
+        load_more: 'Load more results',
+        search_label: 'Search this site',
+        filters: 'Filters',
+        no_results: 'No results found',
+      };
+const fallbackText = t('searchLoadingNote');
+---
+
+<BaseLayout lang={lang} title={t('navSearch')} description={t('searchLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navSearch')} ✦</p>
+    <h1 class="page-title">{t('navSearch')}</h1>
+    <p class="page-lead">{t('searchLead')}</p>
+  </header>
+
+  <section class="retro-box search-surface">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('navSearch')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div id="search-ui"></div>
+  </section>
+</BaseLayout>
+
+<script is:inline define:vars={{ translations, fallbackText }}>
+  (() => {
+    const container = document.getElementById('search-ui');
+    if (!container) return;
+
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(stylesheet);
+
+    const script = document.createElement('script');
+    script.src = '/pagefind/pagefind-ui.js';
+    script.onload = () => {
+      if (typeof window.PagefindUI !== 'function') {
+        container.textContent = fallbackText;
+        return;
+      }
+      new window.PagefindUI({
+        element: '#search-ui',
+        showSubResults: true,
+        showImages: false,
+        translations,
+      });
+    };
+    script.onerror = () => {
+      container.textContent = fallbackText;
+    };
+    document.body.appendChild(script);
+  })();
+</script>

@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const repo = 'sjkim1127/sjkim1127.github.io';
+const siteUrl = `https://sjkim1127.dev/${lang}/guestbook/`;
+---
+
+<BaseLayout lang={lang} title={t('navGuestbook')} description={t('guestbookLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navGuestbook')} ✦</p>
+    <h1 class="page-title">{t('navGuestbook')}</h1>
+    <p class="page-lead">{t('guestbookLead')}</p>
+  </header>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('guestbookFormTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <form class="guestbook-form" data-guestbook-form data-repo={repo} data-site-url={siteUrl}>
+      <label>
+        <span>{t('guestbookNameLabel')}</span>
+        <input
+          type="text"
+          name="name"
+          maxlength="40"
+          required
+          placeholder={t('guestbookNamePlaceholder')}
+        />
+      </label>
+      <label>
+        <span>{t('guestbookMessageLabel')}</span>
+        <textarea
+          name="message"
+          rows="4"
+          maxlength="1000"
+          required
+          placeholder={t('guestbookMessagePlaceholder')}
+        ></textarea>
+      </label>
+      <div class="actions">
+        <button type="submit" class="retro-btn inline">{t('guestbookSubmit')} ↗</button>
+      </div>
+    </form>
+    <p class="guestbook-note">{t('guestbookNote')}</p>
+  </section>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('guestbookEntriesTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div
+      class="guestbook-list"
+      data-guestbook-list
+      data-repo={repo}
+      data-lang={lang}
+      data-loading={t('guestbookLoading')}
+      data-empty={t('guestbookEmpty')}
+      data-error={t('guestbookError')}
+      data-view={t('guestbookViewIssue')}
+      aria-live="polite"
+    >
+      <p class="empty-note">{t('guestbookLoading')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-guestbook-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const formData = new FormData(form);
+      const name = String(formData.get('name') || '').trim();
+      const message = String(formData.get('message') || '').trim();
+      if (!name || !message) return;
+
+      const repo = form.dataset.repo || 'sjkim1127/sjkim1127.github.io';
+      const siteUrl = form.dataset.siteUrl || 'https://sjkim1127.dev/';
+      const title = `Guestbook: ${name}`;
+      const body = `${message}\n\n— ${name}\n\nSent from ${siteUrl}`;
+      const url = `https://github.com/${repo}/issues/new?labels=guestbook&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-guestbook-list]').forEach(async (list) => {
+    const repo = list.dataset.repo || 'sjkim1127/sjkim1127.github.io';
+    const lang = list.dataset.lang === 'ko' ? 'ko' : 'en';
+    const loadingText = list.dataset.loading || '';
+    const emptyText = list.dataset.empty || '';
+    const errorText = list.dataset.error || '';
+    const viewText = list.dataset.view || 'view on GitHub';
+
+    const showMessage = (text: string) => {
+      list.replaceChildren();
+      const paragraph = document.createElement('p');
+      paragraph.className = 'empty-note';
+      paragraph.textContent = text;
+      list.append(paragraph);
+    };
+
+    showMessage(loadingText);
+
+    try {
+      const response = await fetch(
+        `https://api.github.com/repos/${repo}/issues?state=open&labels=guestbook&per_page=30&sort=created&direction=desc`,
+        { headers: { Accept: 'application/vnd.github+json' } },
+      );
+      if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+      const issues = (await response.json()) as Array<{
+        title: string;
+        body: string | null;
+        html_url: string;
+        created_at: string;
+        user: { login: string } | null;
+        pull_request?: unknown;
+      }>;
+      const entries = issues.filter((issue) => !issue.pull_request);
+      list.replaceChildren();
+
+      if (entries.length === 0) {
+        showMessage(emptyText);
+        return;
+      }
+
+      const dateFormatter = new Intl.DateTimeFormat(lang === 'ko' ? 'ko-KR' : 'en-US', {
+        dateStyle: 'medium',
+      });
+
+      for (const issue of entries) {
+        const article = document.createElement('article');
+        article.className = 'guestbook-entry';
+
+        const header = document.createElement('div');
+        header.className = 'guestbook-entry-head';
+
+        const name = document.createElement('strong');
+        name.textContent =
+          String(issue.title || '').replace(/^Guestbook:\s*/i, '').trim() ||
+          issue.user?.login ||
+          'anonymous';
+
+        const date = document.createElement('time');
+        date.dateTime = issue.created_at;
+        date.textContent = dateFormatter.format(new Date(issue.created_at));
+
+        header.append(name, date);
+
+        const message = document.createElement('p');
+        message.className = 'guestbook-message';
+        message.textContent = issue.body || '';
+
+        const footer = document.createElement('div');
+        footer.className = 'guestbook-entry-footer';
+        const link = document.createElement('a');
+        link.href = issue.html_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = `${viewText} ↗`;
+        footer.append(link);
+
+        article.append(header, message, footer);
+        list.append(article);
+      }
+    } catch (error) {
+      console.error('Failed to load guestbook entries', error);
+      showMessage(errorText);
+    }
+  });
+</script>

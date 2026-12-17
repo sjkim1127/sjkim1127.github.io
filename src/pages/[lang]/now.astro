@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { nowEntries } from '../../data/now';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('navNow')} description={t('nowLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navNow')} ✦</p>
+    <h1 class="page-title">{t('navNow')}</h1>
+    <p class="page-lead">{t('nowLead')}</p>
+  </header>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('currentlyTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <ul class="now-page-list">
+      {
+        nowEntries.map((entry) => (
+          <li>
+            <span class="now-page-label">{entry.label[lang]}</span>
+            <span class="now-page-value">
+              {entry.href ? (
+                <a href={entry.href} rel="noopener noreferrer" target="_blank">
+                  {entry.value[lang]} ↗
+                </a>
+              ) : (
+                entry.value[lang]
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="now-updated">{t('nowUpdated')}</p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { libraryEntries, type LibraryEntry } from '../../data/library';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const typeTitles: Record<LibraryEntry['type'], string> = {
+  paper: t('libraryTypePaper'),
+  book: t('libraryTypeBook'),
+  docs: t('libraryTypeDoc'),
+};
+const statusLabels: Record<NonNullable<LibraryEntry['status']>, string> = {
+  reading: t('libraryStatusReading'),
+  finished: t('libraryStatusFinished'),
+  reference: t('libraryStatusReference'),
+};
+const groups = (['paper', 'book', 'docs'] as const)
+  .map((type) => ({
+    type,
+    title: typeTitles[type],
+    items: libraryEntries.filter((entry) => entry.type === type),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<BaseLayout lang={lang} title={t('navLibrary')} description={t('libraryLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navLibrary')} ✦</p>
+    <h1 class="page-title">{t('navLibrary')}</h1>
+    <p class="page-lead">{t('libraryLead')}</p>
+  </header>
+
+  {
+    groups.length > 0 ? (
+      groups.map((group) => (
+        <section class="retro-box">
+          <h2 class="box-title">
+            <span class="flourish" aria-hidden="true">✦</span>
+            {group.title}
+            <span class="flourish" aria-hidden="true">✦</span>
+          </h2>
+          <ul class="library-list">
+            {group.items.map((entry) => (
+              <li>
+                <div class="library-meta">
+                  <span>{typeTitles[entry.type]}</span>
+                  {entry.status && <span>{statusLabels[entry.status]}</span>}
+                  {entry.year && <span>{entry.year}</span>}
+                </div>
+                <strong class="library-title">
+                  {entry.href ? (
+                    <a href={entry.href} rel="noopener noreferrer" target="_blank">
+                      {entry.title} ↗
+                    </a>
+                  ) : (
+                    entry.title
+                  )}
+                </strong>
+                {entry.author && <span class="library-author">{entry.author}</span>}
+                {entry.note[lang] && <p>{entry.note[lang]}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    ) : (
+      <section class="retro-box">
+        <h2 class="box-title">
+          <span class="flourish" aria-hidden="true">✦</span>
+          {t('navLibrary')}
+          <span class="flourish" aria-hidden="true">✦</span>
+        </h2>
+        <div class="under-construction">{t('libraryEmpty')}</div>
+      </section>
+    )
+  }
+</BaseLayout>

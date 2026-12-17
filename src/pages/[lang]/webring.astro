@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { webringMembers } from '../../data/webring';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const buttonSnippet = `<a href="https://sjkim1127.dev/"><img src="https://sjkim1127.dev/buttons/sjkim1127.png" width="88" height="31" alt="Sung Joo Kim"></a>`;
+const memberUrls = JSON.stringify(webringMembers.map((member) => member.url));
+---
+
+<BaseLayout lang={lang} title={t('navWebring')} description={t('webringLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navWebring')} ✦</p>
+    <h1 class="page-title">{t('navWebring')}</h1>
+    <p class="page-lead">{t('webringLead')}</p>
+  </header>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('navWebring')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    {
+      webringMembers.length > 0 ? (
+        <>
+          <nav class="webring-nav" aria-label={t('navWebring')}>
+            <a
+              class="retro-btn inline"
+              href={webringMembers[webringMembers.length - 1].url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              ← {t('webringPrevLabel')}
+            </a>
+            <a
+              class="retro-btn inline"
+              href={webringMembers[0].url}
+              data-webring-random
+              data-members={memberUrls}
+            >
+              {t('webringRandomLabel')}
+            </a>
+            <a class="retro-btn inline" href={webringMembers[0].url} rel="noopener noreferrer" target="_blank">
+              {t('webringNextLabel')} →
+            </a>
+          </nav>
+          <div class="section-grid">
+            {
+              webringMembers.map((member) => (
+                <a class="section-card" href={member.url} rel="noopener noreferrer" target="_blank">
+                  <strong>{member.name} ↗</strong>
+                  {member.note && <span>{member.note}</span>}
+                </a>
+              ))
+            }
+          </div>
+        </>
+      ) : (
+        <div class="under-construction">{t('webringEmpty')}</div>
+      )
+    }
+  </section>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('webringButtonsTitle')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    <div class="button-showcase">
+      <img src="/buttons/sjkim1127.png" width="88" height="31" alt="Sung Joo Kim website button" />
+      <p>{t('webringButtonNote')}</p>
+    </div>
+    <p class="snippet-label">{t('webringCodeLabel')}</p>
+    <pre class="snippet-box"><code>{buttonSnippet}</code></pre>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-webring-random]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      try {
+        const urls = JSON.parse(link.dataset.members || '[]');
+        if (urls.length > 0) {
+          event.preventDefault();
+          window.location.href = urls[Math.floor(Math.random() * urls.length)];
+        }
+      } catch {}
+    });
+  });
+</script>

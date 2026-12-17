@@ -1,4 +1,5 @@
 ---
+import 'katex/dist/katex.min.css';
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import {
@@ -34,10 +35,13 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, description, pubDate, updatedDate, tags, lang, category } = post.data;
 const t = useTranslations(lang);
 const sectionTitle = getSectionTitle(category, lang);
+const tocHeadings = headings.filter(
+  (heading) => (heading.depth === 2 || heading.depth === 3) && heading.slug !== 'footnote-label',
+);
 
 const allPosts = await getPublishedPosts();
 const otherLang = getOtherLang(lang);
@@ -61,9 +65,22 @@ alternates[otherLang] = translation
   hasTranslation={Boolean(translation)}
 >
   <article class="retro-box post-box">
-    <a class="back-link retro-btn inline" href={localizePath(lang, `/${category}/`)}>
-      ← {sectionTitle}
-    </a>
+    <div class="post-toolbar">
+      <a class="back-link retro-btn inline" href={localizePath(lang, `/${category}/`)}>
+        ← {sectionTitle}
+      </a>
+      <button
+        type="button"
+        class="retro-btn inline reading-toggle"
+        data-reading-toggle
+        aria-pressed="false"
+        data-enter-label={t('readingModeEnter')}
+        data-exit-label={t('readingModeExit')}
+      >
+        <span aria-hidden="true">Aa</span>
+        <span data-reading-label>{t('readingModeEnter')}</span>
+      </button>
+    </div>
 
     <header class="post-header">
       <p class="post-kicker">✦ {sectionTitle} ✦</p>
@@ -100,8 +117,76 @@ alternates[otherLang] = translation
       }
     </header>
 
+    {
+      tocHeadings.length > 1 && (
+        <details class="toc-box" open>
+          <summary>
+            <span class="flourish" aria-hidden="true">✦</span>
+            {t('tocTitle')}
+            <span class="flourish" aria-hidden="true">✦</span>
+          </summary>
+          <nav aria-label={t('tocTitle')}>
+            <ol class="toc-list">
+              {tocHeadings.map((heading) => (
+                <li class:list={[`toc-depth-${heading.depth}`]}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      )
+    }
+
     <div class="prose">
       <Content />
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  async function renderMermaid() {
+    const blocks = document.querySelectorAll('pre[data-language="mermaid"], pre code.language-mermaid');
+    if (blocks.length === 0) return;
+
+    const sources: string[] = [];
+    for (const element of blocks) {
+      const pre = element.tagName === 'PRE' ? element : element.closest('pre');
+      if (!pre) continue;
+      const code = element.tagName === 'PRE' ? pre.textContent ?? '' : element.textContent ?? '';
+      sources.push(code);
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.textContent = code;
+      pre.replaceWith(diagram);
+    }
+
+    if (sources.length === 0) return;
+
+    try {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'neutral',
+        securityLevel: 'strict',
+        fontFamily: 'inherit',
+        themeVariables: {
+          fontSize: '15px',
+        },
+        flowchart: {
+          useMaxWidth: false,
+        },
+      });
+      await mermaid.run({ querySelector: '.mermaid' });
+    } catch (error) {
+      console.error('Failed to render Mermaid diagram', error);
+    }
+  }
+
+  renderMermaid();
+
+  const footnoteHeading = document.querySelector('.footnotes h2');
+  if (footnoteHeading) {
+    footnoteHeading.textContent = document.documentElement.lang === 'ko' ? '각주' : 'Footnotes';
+  }
+</script>

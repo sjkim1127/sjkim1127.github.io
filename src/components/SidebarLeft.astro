@@ -25,6 +25,39 @@ const mainNav = [
     label: t('navAbout'),
     isActive: pathWithoutLang.startsWith('/about'),
   },
+  {
+    href: localizePath(lang, '/now/'),
+    label: t('navNow'),
+    isActive: pathWithoutLang.startsWith('/now'),
+  },
+];
+
+const roomsNav = [
+  {
+    href: localizePath(lang, '/guestbook/'),
+    label: t('navGuestbook'),
+    isActive: pathWithoutLang.startsWith('/guestbook'),
+  },
+  {
+    href: localizePath(lang, '/music/'),
+    label: t('navMusic'),
+    isActive: pathWithoutLang.startsWith('/music'),
+  },
+  {
+    href: localizePath(lang, '/library/'),
+    label: t('navLibrary'),
+    isActive: pathWithoutLang.startsWith('/library'),
+  },
+  {
+    href: localizePath(lang, '/shrines/'),
+    label: t('navShrines'),
+    isActive: pathWithoutLang.startsWith('/shrines'),
+  },
+  {
+    href: localizePath(lang, '/webring/'),
+    label: t('navWebring'),
+    isActive: pathWithoutLang.startsWith('/webring'),
+  },
 ];
 
 const moreNav = [
@@ -37,6 +70,11 @@ const moreNav = [
     href: localizePath(lang, '/archive/'),
     label: t('navArchive'),
     isActive: pathWithoutLang.startsWith('/archive'),
+  },
+  {
+    href: localizePath(lang, '/search/'),
+    label: t('navSearch'),
+    isActive: pathWithoutLang.startsWith('/search'),
   },
 ];
 ---
@@ -57,115 +95,132 @@ const moreNav = [
   </button>
 
   <div class="sidebar-left-panel" id="sidebar-panel" data-open="false">
-  <section class="retro-box counter-box">
-    <h2 class="box-title">{t('visitorCount')}</h2>
-    <div class="counter-frame">
-      <div class="counter" aria-hidden="true">
+    <section class="retro-box counter-box">
+      <h2 class="box-title">{t('visitorCount')}</h2>
+      <div class="counter-frame">
+        <div class="counter" aria-hidden="true">
+          {
+            Array.from({ length: 6 }).map(() => (
+              <span data-counter-digit>0</span>
+            ))
+          }
+        </div>
+      </div>
+      <p class="counter-caption">{t('visitorCaption')}</p>
+    </section>
+
+    <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarNav')}>
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarMain')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
         {
-          Array.from({ length: 6 }).map(() => (
-            <span data-counter-digit>0</span>
+          mainNav.map((item) => (
+            <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+              {item.label}
+            </a>
           ))
         }
       </div>
-    </div>
-    <p class="counter-caption">{t('visitorCaption')}</p>
-  </section>
+    </nav>
 
-  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarNav')}>
-    <h2 class="box-title">
-      <span class="flourish" aria-hidden="true">✦</span>
-      {t('sidebarMain')}
-      <span class="flourish" aria-hidden="true">✦</span>
-    </h2>
-    <div class="nav-stack">
-      {
-        mainNav.map((item) => (
-          <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
-  </nav>
+    <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarWriting')}>
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarWriting')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
+        {
+          contentSections.map((section) => (
+            <a
+              class="retro-btn"
+              href={localizePath(lang, `/${section}/`)}
+              aria-current={pathWithoutLang.startsWith(`/${section}`) ? 'page' : undefined}
+            >
+              {getSectionTitle(section, lang)}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
 
-  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarWriting')}>
-    <h2 class="box-title">
-      <span class="flourish" aria-hidden="true">✦</span>
-      {t('sidebarWriting')}
-      <span class="flourish" aria-hidden="true">✦</span>
-    </h2>
-    <div class="nav-stack">
-      {
-        contentSections.map((section) => (
-          <a
-            class="retro-btn"
-            href={localizePath(lang, `/${section}/`)}
-            aria-current={pathWithoutLang.startsWith(`/${section}`) ? 'page' : undefined}
-          >
-            {getSectionTitle(section, lang)}
-          </a>
-        ))
-      }
-    </div>
-  </nav>
+    <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarRooms')}>
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarRooms')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
+        {
+          roomsNav.map((item) => (
+            <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
 
-  <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarMore')}>
-    <h2 class="box-title">
-      <span class="flourish" aria-hidden="true">✦</span>
-      {t('sidebarMore')}
-      <span class="flourish" aria-hidden="true">✦</span>
-    </h2>
-    <div class="nav-stack">
-      {
-        moreNav.map((item) => (
-          <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
-  </nav>
+    <nav class="retro-box sidebar-nav-box" aria-label={t('sidebarMore')}>
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarMore')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
+        {
+          moreNav.map((item) => (
+            <a class="retro-btn" href={item.href} aria-current={item.isActive ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
 
-  <section class="retro-box sidebar-nav-box">
-    <h2 class="box-title">
-      <span class="flourish" aria-hidden="true">✦</span>
-      {t('sidebarElsewhere')}
-      <span class="flourish" aria-hidden="true">✦</span>
-    </h2>
-    <div class="nav-stack">
-      <a class="retro-btn" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
-        GitHub ↗
-      </a>
-      <a class="retro-btn" href={`/${lang}/rss.xml`}>RSS / XML</a>
-    </div>
-  </section>
+    <section class="retro-box sidebar-nav-box">
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarElsewhere')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
+        <a class="retro-btn" href="https://github.com/sjkim1127" rel="noopener noreferrer" target="_blank">
+          GitHub ↗
+        </a>
+        <a class="retro-btn" href={`/${lang}/rss.xml`}>RSS / XML</a>
+      </div>
+    </section>
 
-  <section class="retro-box sidebar-nav-box">
-    <h2 class="box-title">
-      <span class="flourish" aria-hidden="true">✦</span>
-      {t('sidebarLanguage')}
-      <span class="flourish" aria-hidden="true">✦</span>
-    </h2>
-    <div class="nav-stack">
-      {
-        (Object.keys(languages) as Lang[]).map((code) => (
-          <a
-            class="retro-btn"
-            href={alternates[code]}
-            hreflang={code}
-            lang={code}
-            data-lang-switch={code}
-            aria-current={code === lang ? 'page' : undefined}
-          >
-            {languages[code]}
-          </a>
-        ))
-      }
-    </div>
-  </section>
+    <section class="retro-box sidebar-nav-box">
+      <h2 class="box-title">
+        <span class="flourish" aria-hidden="true">✦</span>
+        {t('sidebarLanguage')}
+        <span class="flourish" aria-hidden="true">✦</span>
+      </h2>
+      <div class="nav-stack">
+        {
+          (Object.keys(languages) as Lang[]).map((code) => (
+            <a
+              class="retro-btn"
+              href={alternates[code]}
+              hreflang={code}
+              lang={code}
+              data-lang-switch={code}
+              aria-current={code === lang ? 'page' : undefined}
+            >
+              {languages[code]}
+            </a>
+          ))
+        }
+      </div>
+    </section>
 
-  <div class="sidebar-ornament" aria-hidden="true">
-    <span>✞</span>
-  </div>
+    <div class="sidebar-ornament" aria-hidden="true">
+      <span>✞</span>
+    </div>
   </div>
 </aside>

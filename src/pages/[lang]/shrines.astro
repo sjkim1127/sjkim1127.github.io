@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { shrines } from '../../data/shrines';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return (Object.keys(languages) as Lang[]).map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('navShrines')} description={t('shrinesLead')}>
+  <header class="retro-box page-header-box">
+    <p class="page-kicker">✦ {t('navShrines')} ✦</p>
+    <h1 class="page-title">{t('navShrines')}</h1>
+    <p class="page-lead">{t('shrinesLead')}</p>
+  </header>
+
+  <section class="retro-box">
+    <h2 class="box-title">
+      <span class="flourish" aria-hidden="true">✦</span>
+      {t('navShrines')}
+      <span class="flourish" aria-hidden="true">✦</span>
+    </h2>
+    {
+      shrines.length > 0 ? (
+        <div class="section-grid">
+          {shrines.map((shrine) => (
+            <article class="section-card shrine-card">
+              <strong>
+                {shrine.href ? (
+                  <a href={shrine.href} rel="noopener noreferrer" target="_blank">
+                    {shrine.title[lang]} ↗
+                  </a>
+                ) : (
+                  shrine.title[lang]
+                )}
+              </strong>
+              {shrine.subtitle && <span class="media-meta">{shrine.subtitle[lang]}</span>}
+              <span>{shrine.description[lang]}</span>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div class="under-construction">{t('shrinesEmpty')}</div>
+      )
+    }
+  </section>
+</BaseLayout>
