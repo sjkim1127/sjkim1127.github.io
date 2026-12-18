@@ -89,6 +89,13 @@ prefilled GitHub issue form; entries are read from the public GitHub API and ren
 - `/en/rss.xml`, `/ko/rss.xml` — localized RSS feeds
 - `/en/blog/` redirects to `/en/archive/`; old `/blog/<slug>/` post URLs redirect to their new section URLs.
 
+## Visual assets and credits
+
+- The banner photo, pixel mascot, and free-license 88×31 buttons are sourced public/open-license assets;
+  see [CREDITS.md](./CREDITS.md) for authors, sources, licenses, and modifications.
+- `public/og-image.png` is the 1200×630 Open Graph image used by all pages.
+- The site button (`/buttons/sjkim1127.png`) and favicon are original assets for this site.
+
 ## Deployment
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs the type check, builds the

@@ -10,16 +10,27 @@ const t = useTranslations(lang);
 ---
 
 <header class="site-banner">
-  <a class="banner-frame" href={localizePath(lang, '/')} aria-label={t('siteTitle')}>
-    <img
-      class="banner-img"
-      src="/banner.png"
-      alt=""
-      width="1200"
-      height="256"
-      fetchpriority="high"
-    />
-    <span class="banner-note">{t('bannerNote')}</span>
-    <span class="banner-title">Sung Joo Kim</span>
-  </a>
+  <div class="banner-frame">
+    <a class="banner-home-link" href={localizePath(lang, '/')} aria-label={t('siteTitle')}>
+      <img
+        class="banner-img"
+        src="/banner.png"
+        alt={t('bannerAlt')}
+        width="1200"
+        height="256"
+        fetchpriority="high"
+      />
+      <span class="banner-note">{t('bannerNote')}</span>
+      <span class="banner-title">Sung Joo Kim</span>
+    </a>
+    <a
+      class="banner-credit"
+      href="https://www.flickr.com/photos/davidwilson1949/7158335467/"
+      rel="noopener noreferrer"
+      target="_blank"
+      title="Photo: David Wilson · CC BY 2.0"
+    >
+      photo: David Wilson · CC BY 2.0
+    </a>
+  </div>
 </header>

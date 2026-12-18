@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PixelMascot from '../components/PixelMascot.astro';
 import { useTranslations } from '../i18n/ui';
 
 const t = useTranslations('en');
@@ -14,7 +13,14 @@ const t = useTranslations('en');
   hasTranslation={false}
 >
   <section class="retro-box not-found">
-    <PixelMascot class="not-found-avatar" />
+    <img
+      class="not-found-avatar mascot-image"
+      src="/images/gumbot.png"
+      width="80"
+      height="96"
+      alt=""
+      decoding="async"
+    />
     <p class="page-kicker">✦ error 404 ✦</p>
     <h1 class="page-title">{t('notFoundTitle')}</h1>
     <p class="page-lead">{t('notFoundDescription')}</p>

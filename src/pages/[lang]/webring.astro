@@ -11,6 +11,62 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const buttonSnippet = `<a href="https://sjkim1127.dev/"><img src="https://sjkim1127.dev/buttons/sjkim1127.png" width="88" height="31" alt="Sung Joo Kim"></a>`;
 const memberUrls = JSON.stringify(webringMembers.map((member) => member.url));
+const freeButtons = [
+  {
+    src: '/buttons/cc0.svg',
+    alt: 'CC0',
+    title: 'CC0 — Public Domain',
+    href: 'https://commons.wikimedia.org/wiki/File:CC0_button.svg',
+  },
+  {
+    src: '/buttons/public-domain.png',
+    alt: 'Public Domain',
+    title: 'Public Domain',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-pd-88x31.png',
+  },
+  {
+    src: '/buttons/mit.png',
+    alt: 'MIT License',
+    title: 'MIT License',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-mit-88x31.png',
+  },
+  {
+    src: '/buttons/bsd.png',
+    alt: 'BSD License',
+    title: 'BSD License',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-bsd-88x31.png',
+  },
+  {
+    src: '/buttons/copyleft.png',
+    alt: 'Copyleft',
+    title: 'Copyleft',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-copyleft-88x31.png',
+  },
+  {
+    src: '/buttons/gpl.png',
+    alt: 'GNU GPL',
+    title: 'GNU GPL',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-gpl-88x31-2.png',
+  },
+  {
+    src: '/buttons/lgpl.png',
+    alt: 'GNU LGPL',
+    title: 'GNU LGPL',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-lgpl-88x31.png',
+  },
+  {
+    src: '/buttons/kopimi.png',
+    alt: 'Kopimi',
+    title: 'Kopimi',
+    href: 'https://commons.wikimedia.org/wiki/File:License_icon-kopimi-88x31.png',
+  },
+  {
+    src: '/buttons/wtfpl.png',
+    alt: 'WTFPL',
+    title: 'WTFPL',
+    href: 'https://commons.wikimedia.org/wiki/File:WTFPL_badge.png',
+  },
+];
 ---
 
 <BaseLayout lang={lang} title={t('navWebring')} description={t('webringLead')}>
@@ -79,6 +135,16 @@ const memberUrls = JSON.stringify(webringMembers.map((member) => member.url));
     </div>
     <p class="snippet-label">{t('webringCodeLabel')}</p>
     <pre class="snippet-box"><code>{buttonSnippet}</code></pre>
+    <p class="snippet-label">{t('webringButtonWallLabel')}</p>
+    <div class="button-wall">
+      {
+        freeButtons.map((button) => (
+          <a href={button.href} rel="noopener noreferrer" target="_blank" title={button.title}>
+            <img src={button.src} width="88" height="31" alt={button.alt} loading="lazy" />
+          </a>
+        ))
+      }
+    </div>
   </section>
 </BaseLayout>
 
